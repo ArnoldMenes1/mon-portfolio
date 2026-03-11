@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Menemene Viamfuka Arnold</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --primary-purple: #9b59b6;
+            --soft-purple: #e8daef;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animation d'apparition */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header Ajustable */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 15%;
+            background: linear-gradient(135deg, #ffffff 0%, var(--soft-purple) 100%);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1100px;
+        }
+
+        .profile-img {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .profile-img img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 60px #d1d1d1, -20px -20px 60px #ffffff;
+            border: 5px solid white;
+        }
+
+        .hero-text {
+            flex: 1.5;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+        }
+
+        .hero-text h2 {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-purple);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Nouveau Bouton Contact */
+        .btn-contact {
+            background: var(--primary-purple);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-contact:hover {
+            background: #8e44ad;
+            transform: scale(1.05);
+        }
+
+        /* Formulaire de Contact caché par défaut */
+        #contact-form-container {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+            width: 100%;
+            max-width: 600px;
+            margin-top: 30px;
+        }
+
+        #contact-form-container.active {
+            max-height: 600px;
+            opacity: 1;
+            padding-top: 20px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--primary-purple);
+        }
+
+        .btn-send {
+            background: var(--primary-purple);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Le reste du style existant */
+        section { padding: 80px 10%; }
+        .section-title { text-align: center; margin-bottom: 50px; position: relative; }
+        .section-title::after {
+            content: ''; width: 50px; height: 3px; background: var(--primary-purple);
+            position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+        }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .skill-card {
+            background: white; padding: 30px; border-radius: 15px; text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;
+        }
+        .skill-card:hover { transform: translateY(-10px); border-bottom: 4px solid var(--primary-purple); }
+        .bold { color: #9b59b6; }
+        footer { background: white; text-align: center; padding: 40px; border-top: 1px solid var(--soft-purple); }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; text-align: center; }
+            header { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container reveal">
+            <div class="profile-img">
+                <img src="image walden.jpg">
+            </div>
+            <div class="hero-text">
+                <span class="badge">Étudiant en Génie Logiciel 💻</span>
+                <h1>MENEMENE VIAMFUKA ARNOLD</h1>
+                <h2>Bac 2 | Université Protestante de Lubumbashi</h2>
+                <p>Passionné par le développement et fort d'un parcours en <strong>Commercial et Gestion</strong>, je combine rigueur analytique et créativité technique pour concevoir des solutions numériques efficaces.</p>
+                <button class="btn-contact" onclick="toggleContact()">Me contacter</button>
+            </div>
+        </div>
+
+        <div id="contact-form-container">
+            <form class="contact-form">
+                <input type="text" placeholder="Votre Nom" required>
+                <input type="email" placeholder="Votre E-mail" required>
+                <textarea rows="4" placeholder="Votre Message" required></textarea>
+                <button type="button" class="btn-send">Envoyer</button>
+            </form>
+        </div>
+    </header>
+
+    <section id="about" class="reveal">
+        <div class="section-title">
+            <h3>Mon Parcours</h3>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p>Diplômé en Commercial et Gestion, j'ai choisi de pivoter vers le Génie Logiciel pour transformer des idées en outils concrets. Cette double compétence me permet de comprendre les besoins business tout en maîtrisant la technique ✨.</p>
+        </div>
+    </section>
+
+    <section id="skills" class="reveal" style="background-color: #fff;">
+        <div class="section-title">
+            <h3>Compétences Clés</h3>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card"><h3>Python</h3><p>Développement de scripts et logique de programmation robuste.</p></div>
+            <div class="skill-card"><h3>Web Design</h3><p>Maîtrise de HTML5 et CSS3 pour des interfaces soignées.</p></div>
+            <div class="skill-card"><h3>Notion 🚀</h3><p>Expertise en création et configuration d'espaces de travail optimisés.</p></div>
+            <div class="skill-card"><h3>Gestion</h3><p>Analyse commerciale et organisation de projets.</p></div>
+            <div class="skill-card"><h3>Réseau</h3><p>Gestion des réseaux sociaux via des outils comme <b class="bold">Buffer</b>.</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024021065 - MENEMENE VIAMFUKA ARNOLD - Génie Logiciel.</p>
+    </footer>
+
+    <script>
+        // Fonction pour afficher/cacher le formulaire
+        function toggleContact() {
+            const form = document.getElementById('contact-form-container');
+            const header = document.getElementById('main-header');
+            
+            form.classList.toggle('active');
+            
+            // Si le formulaire est actif, on s'assure que le header prend l'espace nécessaire
+            if(form.classList.contains('active')) {
+                header.style.paddingBottom = "100px";
+            } else {
+                header.style.paddingBottom = "80px";
+            }
+        }
+
+        // Animation au défilement
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+</html>
