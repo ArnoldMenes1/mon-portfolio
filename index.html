@@ -1,274 +1,401 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Menemene Viamfuka Arnold</title>
-    <style>
-        :root {
-            --bg-color: #f8f9fa;
-            --primary-purple: #9b59b6;
-            --soft-purple: #e8daef;
-            --text-dark: #2c3e50;
-            --text-light: #7f8c8d;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9b59b6">
+  <meta name="description" content="Portfolio de Menemene Viamfuka Arnold, étudiant en Bac 3 Génie Logiciel et Intelligence Artificielle. Développement logiciel, IA et solutions numériques.">
+  <title>Arnold Menemene | Portfolio</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --primary-purple: #9b59b6;
+      --primary-purple-dark: #82469b;
+      --soft-purple: #e8daef;
+      --text-dark: #2c3e50;
+      --text-light: #7f8c8d;
+      --white: #fff;
+      --shadow: 0 18px 45px rgba(44, 62, 80, .09);
+      --radius: 20px;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      background: var(--bg-color);
+      color: var(--text-dark);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(155,89,182,.12);
+    }
+    .nav {
+      width: min(1120px, 90%); min-height: 72px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { color: var(--primary-purple); font-weight: 800; letter-spacing: .04em; font-size: 1.05rem; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--text-light); font-size: .94rem; font-weight: 600; transition: color .25s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--primary-purple); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--soft-purple); background: var(--white);
+      color: var(--primary-purple); border-radius: 10px; padding: 9px 12px; font: inherit; cursor: pointer;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+    .hero {
+      min-height: calc(100vh - 72px); display: grid; place-items: center;
+      padding: 76px 5%;
+      background: linear-gradient(135deg, #fff 0%, var(--soft-purple) 100%);
+    }
+    .hero-inner {
+      width: min(1100px, 100%); display: grid; grid-template-columns: minmax(260px, .85fr) 1.3fr;
+      align-items: center; gap: clamp(38px, 7vw, 82px);
+    }
+    .profile-img { position: relative; max-width: 390px; justify-self: center; }
+    .profile-img::before {
+      content: ""; position: absolute; inset: 18px -18px -18px 18px;
+      border: 2px solid rgba(155,89,182,.45); border-radius: 24px; z-index: 0;
+    }
+    .profile-img img {
+      position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 4 / 5;
+      object-fit: cover; object-position: center; border-radius: 22px;
+      border: 6px solid white; box-shadow: 0 22px 55px rgba(44,62,80,.17);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--primary-purple-dark);
+      background: rgba(255,255,255,.75); border: 1px solid rgba(155,89,182,.18);
+      padding: 8px 15px; border-radius: 999px; font-size: .88rem; font-weight: 700; margin-bottom: 20px;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-purple); }
+    h1 { color: var(--primary-purple); font-size: clamp(2.1rem, 5vw, 3.65rem); line-height: 1.12; letter-spacing: -.045em; margin-bottom: 14px; }
+    .hero h2 { color: var(--text-light); font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 500; margin-bottom: 22px; }
+    .hero-copy { max-width: 650px; color: #52616f; font-size: 1.04rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 48px;
+      padding: 11px 22px; border-radius: 10px; font-weight: 700; border: 1px solid transparent;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--primary-purple); color: white; box-shadow: 0 9px 22px rgba(155,89,182,.22); }
+    .btn-primary:hover { background: var(--primary-purple-dark); box-shadow: 0 13px 28px rgba(155,89,182,.3); }
+    .btn-secondary { color: var(--primary-purple-dark); background: white; border-color: rgba(155,89,182,.28); }
+    .btn-secondary:hover { background: var(--soft-purple); }
 
-        /* Animation d'apparition */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
+    section { padding: 88px 5%; }
+    .section-inner { width: min(1100px, 100%); margin: auto; }
+    .section-heading { text-align: center; margin: 0 auto 48px; max-width: 700px; }
+    .section-kicker { color: var(--primary-purple); font-weight: 800; text-transform: uppercase; letter-spacing: .13em; font-size: .76rem; }
+    .section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.45rem); margin: 7px 0 12px; letter-spacing: -.035em; }
+    .section-heading p { color: var(--text-light); }
+    .about-card {
+      max-width: 880px; margin: auto; background: white; padding: clamp(25px, 5vw, 42px);
+      border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(155,89,182,.09);
+      text-align: center;
+    }
+    .about-card p + p { margin-top: 15px; }
+    .highlight { color: var(--primary-purple-dark); font-weight: 700; }
 
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .skills-section { background: white; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .skill-card {
+      background: #fff; padding: 27px; border: 1px solid #eee5f2; border-radius: 16px;
+      box-shadow: 0 7px 22px rgba(0,0,0,.035);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .skill-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); border-color: var(--soft-purple); }
+    .skill-card h3 { color: var(--primary-purple-dark); font-size: 1.08rem; margin-bottom: 10px; }
+    .skill-card p { color: var(--text-light); font-size: .94rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .tag { background: #f5edf8; color: #75418a; padding: 5px 10px; border-radius: 7px; font-size: .78rem; font-weight: 700; }
 
-        /* Header Ajustable */
-        header {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 80px 15%;
-            background: linear-gradient(135deg, #ffffff 0%, var(--soft-purple) 100%);
-            transition: all 0.5s ease-in-out;
-        }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .project-card {
+      background: white; border: 1px solid rgba(155,89,182,.12); border-radius: 17px; padding: 28px;
+      box-shadow: 0 8px 25px rgba(44,62,80,.045);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .project-status { display: inline-block; color: var(--primary-purple-dark); background: var(--soft-purple); padding: 5px 10px; border-radius: 999px; font-size: .75rem; font-weight: 800; margin-bottom: 15px; }
+    .project-card h3 { font-size: 1.25rem; margin-bottom: 9px; }
+    .project-card p { color: var(--text-light); }
+    .project-card .tags { margin-top: 18px; }
 
-        .container {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-            max-width: 1100px;
-        }
+    .education { background: white; }
+    .education-card {
+      max-width: 760px; margin: auto; padding: 30px; background: #fbf8fc;
+      border-left: 4px solid var(--primary-purple); border-radius: 0 15px 15px 0;
+    }
+    .education-card h3 { margin-bottom: 5px; }
+    .education-card p { color: var(--text-light); }
 
-        .profile-img {
-            flex: 1;
-            max-width: 400px;
-        }
+    .contact-card {
+      max-width: 820px; margin: auto; padding: clamp(28px, 5vw, 45px); text-align: center;
+      background: linear-gradient(135deg, #fff, var(--soft-purple)); border-radius: var(--radius);
+      border: 1px solid rgba(155,89,182,.13);
+    }
+    .contact-card p { color: #64717d; max-width: 590px; margin: 12px auto 24px; }
+    footer { background: white; text-align: center; padding: 28px 5%; border-top: 1px solid var(--soft-purple); color: var(--text-light); font-size: .9rem; }
 
-        .profile-img img {
-            width: 100%;
-            border-radius: 20px;
-            box-shadow: 20px 20px 60px #d1d1d1, -20px -20px 60px #ffffff;
-            border: 5px solid white;
-        }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .1s; } .delay-2 { transition-delay: .2s; } .delay-3 { transition-delay: .3s; }
+    @keyframes floatIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-inner { animation: floatIn .85s ease both; }
 
-        .hero-text {
-            flex: 1.5;
-        }
-
-        .hero-text h1 {
-            font-size: 2.5rem;
-            color: var(--primary-purple);
-            margin-bottom: 10px;
-        }
-
-        .hero-text h2 {
-            font-size: 1.2rem;
-            color: var(--text-light);
-            font-weight: 400;
-            margin-bottom: 20px;
-        }
-
-        .badge {
-            display: inline-block;
-            background: var(--primary-purple);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-        }
-
-        /* Nouveau Bouton Contact */
-        .btn-contact {
-            background: var(--primary-purple);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            margin-top: 20px;
-            transition: transform 0.2s, background 0.3s;
-        }
-
-        .btn-contact:hover {
-            background: #8e44ad;
-            transform: scale(1.05);
-        }
-
-        /* Formulaire de Contact caché par défaut */
-        #contact-form-container {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: all 0.5s ease-in-out;
-            width: 100%;
-            max-width: 600px;
-            margin-top: 30px;
-        }
-
-        #contact-form-container.active {
-            max-height: 600px;
-            opacity: 1;
-            padding-top: 20px;
-        }
-
-        .contact-form {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            outline: none;
-        }
-
-        .contact-form input:focus, .contact-form textarea:focus {
-            border-color: var(--primary-purple);
-        }
-
-        .btn-send {
-            background: var(--primary-purple);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        /* Le reste du style existant */
-        section { padding: 80px 10%; }
-        .section-title { text-align: center; margin-bottom: 50px; position: relative; }
-        .section-title::after {
-            content: ''; width: 50px; height: 3px; background: var(--primary-purple);
-            position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
-        }
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .skill-card {
-            background: white; padding: 30px; border-radius: 15px; text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;
-        }
-        .skill-card:hover { transform: translateY(-10px); border-bottom: 4px solid var(--primary-purple); }
-        .bold { color: #9b59b6; }
-        footer { background: white; text-align: center; padding: 40px; border-top: 1px solid var(--soft-purple); }
-
-        @media (max-width: 768px) {
-            .container { flex-direction: column; text-align: center; }
-            header { padding: 50px 5%; }
-        }
-    </style>
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: minmax(220px, .8fr) 1.2fr; gap: 42px; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 68px; }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 5% 22px;
+        flex-direction: column; align-items: stretch; gap: 0; background: white;
+        border-bottom: 1px solid var(--soft-purple); box-shadow: 0 14px 25px rgba(44,62,80,.08);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 11px 0; }
+      .hero { min-height: auto; padding: 65px 6% 78px; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 38px; }
+      .profile-img { width: min(70%, 290px); }
+      .profile-img::before { inset: 12px -12px -12px 12px; }
+      .hero-copy { margin: auto; }
+      .hero-actions { justify-content: center; }
+      section { padding: 70px 6%; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .section-heading { margin-bottom: 34px; }
+    }
+    @media (max-width: 380px) {
+      .hero-actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .profile-img { width: 78%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
+  <nav class="site-header" aria-label="Navigation principale">
+    <div class="nav">
+      <a class="brand" href="#accueil">ARNOLD MENEMENE</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
 
-    <header id="main-header">
-        <div class="container reveal">
-            <div class="profile-img">
-                <img src="image walden.jpg">
-            </div>
-            <div class="hero-text">
-                <span class="badge">Étudiant en Génie Logiciel 💻</span>
-                <h1>MENEMENE VIAMFUKA ARNOLD</h1>
-                <h2>Bac 2 | Université Protestante de Lubumbashi</h2>
-                <p>Passionné par le développement et fort d'un parcours en <strong>Commercial et Gestion</strong>, je combine rigueur analytique et créativité technique pour concevoir des solutions numériques efficaces.</p>
-                <button class="btn-contact" onclick="toggleContact()">Me contacter</button>
-            </div>
+  <main>
+    <header class="hero" id="accueil">
+      <div class="hero-inner">
+        <div class="profile-img">
+          <img src="image%20walden.jpg" alt="Portrait de Menemene Viamfuka Arnold" fetchpriority="high">
         </div>
-
-        <div id="contact-form-container">
-            <form class="contact-form">
-                <input type="text" placeholder="Votre Nom" required>
-                <input type="email" placeholder="Votre E-mail" required>
-                <textarea rows="4" placeholder="Votre Message" required></textarea>
-                <button type="button" class="btn-send">Envoyer</button>
-            </form>
+        <div class="hero-text">
+          <span class="eyebrow">Étudiant en Bac 3 · Génie Logiciel & IA</span>
+          <h1>MENEMENE VIAMFUKA ARNOLD</h1>
+          <h2>Développement logiciel · Intelligence artificielle · Solutions numériques</h2>
+          <p class="hero-copy">
+            Étudiant en troisième année de Génie Logiciel, je conçois des applications et explore
+            l'intelligence artificielle pour répondre à des besoins concrets. Mon parcours en
+            Commercial et Gestion complète mon approche technique : comprendre le problème,
+            structurer une solution et construire un produit utile.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projets">Découvrir mes projets</a>
+            <a class="btn btn-secondary" href="https://github.com/ArnoldMenes1" target="_blank" rel="noopener noreferrer">Voir mon GitHub</a>
+          </div>
         </div>
+      </div>
     </header>
 
-    <section id="about" class="reveal">
-        <div class="section-title">
-            <h3>Mon Parcours</h3>
+    <section id="parcours">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="section-kicker">À propos</span>
+          <h2>Mon parcours</h2>
+          <p>Une double approche, entre compréhension des enjeux et réalisation technique.</p>
         </div>
-        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-            <p>Diplômé en Commercial et Gestion, j'ai choisi de pivoter vers le Génie Logiciel pour transformer des idées en outils concrets. Cette double compétence me permet de comprendre les besoins business tout en maîtrisant la technique ✨.</p>
+        <div class="about-card reveal">
+          <p>
+            Après une formation en <span class="highlight">Commercial et Gestion</span>, j'ai orienté
+            mon parcours vers le Génie Logiciel. Aujourd'hui en Bac 3 à l'Université Protestante de
+            Lubumbashi, je développe mes compétences en programmation, conception d'applications,
+            traitement de données et intelligence artificielle.
+          </p>
+          <p>
+            J'apprécie particulièrement les projets qui transforment une difficulté opérationnelle
+            en une solution numérique claire, fiable et évolutive. Je continue à apprendre en
+            construisant des projets concrets, de l'analyse du besoin jusqu'au déploiement.
+          </p>
         </div>
+      </div>
     </section>
 
-    <section id="skills" class="reveal" style="background-color: #fff;">
-        <div class="section-title">
-            <h3>Compétences Clés</h3>
+    <section class="skills-section" id="competences">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Savoir-faire</span>
+          <h2>Compétences techniques</h2>
+          <p>Des compétences développées dans le cadre de ma formation et de mes réalisations personnelles.</p>
         </div>
         <div class="skills-grid">
-            <div class="skill-card"><h3>Python</h3><p>Développement de scripts et logique de programmation robuste.</p></div>
-            <div class="skill-card"><h3>Web Design</h3><p>Maîtrise de HTML5 et CSS3 pour des interfaces soignées.</p></div>
-            <div class="skill-card"><h3>Notion 🚀</h3><p>Expertise en création et configuration d'espaces de travail optimisés.</p></div>
-            <div class="skill-card"><h3>Gestion</h3><p>Analyse commerciale et organisation de projets.</p></div>
-            <div class="skill-card"><h3>Réseau</h3><p>Gestion des réseaux sociaux via des outils comme <b class="bold">Buffer</b>.</p></div>
+          <article class="skill-card reveal">
+            <h3>Développement web</h3>
+            <p>Conception d'interfaces web responsives et développement d'applications avec une structure claire.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">Tailwind CSS</span></div>
+          </article>
+          <article class="skill-card reveal delay-1">
+            <h3>Programmation</h3>
+            <p>Logique algorithmique, scripts, structuration du code et développement orienté projet.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
+          </article>
+          <article class="skill-card reveal delay-2">
+            <h3>Intelligence artificielle & données</h3>
+            <p>Préparation de données, entraînement de modèles supervisés et évaluation de résultats de machine learning.</p>
+            <div class="tags"><span class="tag">Machine Learning</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Google Colab</span></div>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Bases de données & backend</h3>
+            <p>Gestion de données applicatives, intégration de services backend et mise en place de fonctionnalités serveur.</p>
+            <div class="tags"><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">Neon</span><span class="tag">Supabase</span></div>
+          </article>
+          <article class="skill-card reveal delay-1">
+            <h3>Déploiement & services cloud</h3>
+            <p>Mise en ligne d'applications et intégration de services nécessaires à leur fonctionnement.</p>
+            <div class="tags"><span class="tag">Vercel</span><span class="tag">Render</span><span class="tag">Clerk</span><span class="tag">Resend</span></div>
+          </article>
+          <article class="skill-card reveal delay-2">
+            <h3>Automatisation & organisation</h3>
+            <p>Structuration de processus, documentation, organisation de projets et utilisation d'outils d'automatisation.</p>
+            <div class="tags"><span class="tag">Notion</span><span class="tag">Clay</span><span class="tag">Apollo</span><span class="tag">Gestion de projet</span></div>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Analyse & gestion</h3>
+            <p>Compréhension des besoins métier, analyse commerciale, organisation et réflexion orientée résultats.</p>
+            <div class="tags"><span class="tag">Analyse des besoins</span><span class="tag">Gestion</span><span class="tag">Communication</span></div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <footer>
-        <p>&copy; 2024021065 - MENEMENE VIAMFUKA ARNOLD - Génie Logiciel.</p>
-    </footer>
+    <section id="projets">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Réalisations</span>
+          <h2>Projets sélectionnés</h2>
+          <p>Quelques projets qui illustrent mon apprentissage et les domaines dans lesquels je construis des solutions.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <span class="project-status">Projet IA</span>
+            <h3>FinGuard AI</h3>
+            <p>Projet de détection d'anomalies financières. Il mobilise la préparation d'un jeu de données, l'entraînement et l'évaluation d'un modèle de machine learning pour repérer des transactions potentiellement suspectes.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Machine Learning</span></div>
+          </article>
+          <article class="project-card reveal delay-1">
+            <span class="project-status">Écosystème numérique</span>
+            <h3>Walden Corp</h3>
+            <p>Initiative de développement logiciel orientée vers la création de solutions web, mobiles, desktop et d'automatisation pour répondre à des besoins professionnels.</p>
+            <div class="tags"><span class="tag">Développement web</span><span class="tag">IA</span><span class="tag">Automatisation</span><span class="tag">Gestion de produit</span></div>
+          </article>
+          <article class="project-card reveal">
+            <span class="project-status">Produit en développement</span>
+            <h3>BuildSite</h3>
+            <p>Solution de création de sites web pour les entreprises du secteur de la construction, avec un parcours de commande et de collecte des informations du client.</p>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Neon</span><span class="tag">Paddle</span><span class="tag">Resend</span></div>
+          </article>
+          <article class="project-card reveal delay-1">
+            <span class="project-status">Produit en développement</span>
+            <h3>DSAR Pilot</h3>
+            <p>Application orientée vers la gestion des demandes d'exercice de droits liées à la protection des données personnelles et aux processus de conformité RGPD.</p>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">Clerk</span><span class="tag">Resend</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        // Fonction pour afficher/cacher le formulaire
-        function toggleContact() {
-            const form = document.getElementById('contact-form-container');
-            const header = document.getElementById('main-header');
-            
-            form.classList.toggle('active');
-            
-            // Si le formulaire est actif, on s'assure que le header prend l'espace nécessaire
-            if(form.classList.contains('active')) {
-                header.style.paddingBottom = "100px";
-            } else {
-                header.style.paddingBottom = "80px";
-            }
-        }
+    <section class="education" id="formation">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Formation</span>
+          <h2>Parcours académique</h2>
+        </div>
+        <div class="education-card reveal">
+          <h3>Bac 3 — Génie Logiciel / Intelligence Artificielle</h3>
+          <p>Université Protestante de Lubumbashi</p>
+          <p>Formation en cours · Développement logiciel, algorithmique et intelligence artificielle.</p>
+          <br>
+          <h3>Formation en Commercial et Gestion</h3>
+          <p>Formation antérieure · Bases en gestion, commerce et compréhension des organisations.</p>
+        </div>
+      </div>
+    </section>
 
-        // Animation au défilement
-        function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 150;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
-            }
-        }
+    <section id="contact">
+      <div class="section-inner">
+        <div class="contact-card reveal">
+          <span class="section-kicker">Échangeons</span>
+          <h2>Un projet ou une collaboration ?</h2>
+          <p>Je suis intéressé par les projets qui associent développement logiciel, intelligence artificielle et résolution de problèmes concrets.</p>
+          <a class="btn btn-primary" href="https://github.com/ArnoldMenes1" target="_blank" rel="noopener noreferrer">Me retrouver sur GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        window.addEventListener("scroll", reveal);
-        window.onload = reveal;
-    </script>
+  <footer>
+    <p>&copy; <span id="year"></span> Menemene Viamfuka Arnold · Portfolio personnel</p>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+  </script>
 </body>
 </html>
